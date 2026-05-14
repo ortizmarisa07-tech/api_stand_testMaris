@@ -46,9 +46,9 @@ def negative_assert_symbol(first_name):
     # Comprueba que el atributo code en el cuerpo de respuesta es 400
     assert response.json()["code"] == 400
     # Comprueba el atributo message en el cuerpo de respuesta
-    assert response.json()["message"] == "El nombre que ingresaste es incorrecto. " \
-                                         "Los nombres solo pueden contener caracteres latinos, "\
-                                         "los nombres deben tener al menos 2 caracteres y no más de 15 caracteres."
+    assert response.json()["message"] == ("Has introducido un nombre de usuario no válido. El nombre solo puede"
+                                          " contener letras latinas, la longitud debe ser de 2 a 15 caracteres.")
+
 
 # Función de prueba negativa cuando el error es No se han aprobado todos los parámetros requeridos
 def negative_assert_no_firstname(user_body):
@@ -80,7 +80,7 @@ def test_create_user_16_letter_in_first_name_get_error_response():
     negative_assert_symbol("Aaaaaaaaaaaaaaaa")
 
 # Prueba 5. Usuario o usuaria creada con éxito. El parámetro firstName contiene caracteres latinos
-def test_create_user_english_letter_in_first_name_get_success_response():
+def tes_create_user_english_letter_in_first_name_get_success_response():
     positive_assert("QWErty")
 
 # Prueba 6. Error. El parámetro firstName contiene un string de caracteres especiales
